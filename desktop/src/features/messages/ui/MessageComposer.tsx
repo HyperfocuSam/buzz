@@ -57,6 +57,7 @@ import { useComposerContentState } from "./useComposerContentState";
 import { useDraftPersistLifecycle } from "./useDraftPersistSnapshot";
 
 import type { MessageComposerProps } from "./MessageComposer.types";
+import { useTranslation } from "react-i18next";
 
 function MessageComposerImpl({
   audienceContext = null,
@@ -88,6 +89,7 @@ function MessageComposerImpl({
   typingParentEventId = null,
   typingRootEventId = null,
 }: MessageComposerProps) {
+  const { t } = useTranslation();
   const {
     contentRef,
     isContentEmpty,
@@ -142,15 +144,13 @@ function MessageComposerImpl({
     typingRootEventId,
   );
 
-  // We pass a custom setter that both updates React state AND inserts
-  // markdown into the Tiptap editor when media upload completes.
+  // This setter updates React state and inserts completed uploads into Tiptap.
   const internalMedia = useMediaUpload();
   const media = mediaController ?? internalMedia;
   const ownsDropZone = mediaController === undefined;
 
-  // Draft-persist lifecycle: restore/clear content + imeta + spoilered urls on
-  // key change, and persist the outgoing draft in the cleanup. The StrictMode
-  // fix lives inside this hook — see useDraftPersistSnapshot.ts.
+  // Restore or clear draft content on key change, then persist it on cleanup.
+  // The StrictMode fix lives inside useDraftPersistSnapshot.ts.
   useDraftPersistLifecycle({
     effectiveDraftKey,
     channelId,
@@ -208,9 +208,8 @@ function MessageComposerImpl({
   const submitMessageRef = React.useRef<() => void>(() => {});
   const composerScrollRef = React.useRef<HTMLDivElement>(null);
 
-  // Set after `useLinkEditor` exists below; the editor's link-click handler
-  // delegates through this ref to break the hook ordering cycle (the editor
-  // needs `onEditLink`, but the link editor needs the editor's `richText`).
+  // This ref breaks the hook cycle: the editor needs `onEditLink`, while the
+  // link editor needs the editor's `richText`.
   const onEditLinkRef = React.useRef<
     ((info: LinkSelectionInfo) => void) | null
   >(null);
@@ -228,11 +227,14 @@ function MessageComposerImpl({
   }, []);
 
   const computedPlaceholder = editTarget
-    ? "Edit your message"
+    ? t("composer.placeholder.edit")
     : (placeholder ??
       (replyTarget
-        ? `Reply to ${replyTarget.author} in #${channelName}`
-        : `Message #${channelName}`));
+        ? t("composer.placeholder.reply", {
+            author: replyTarget.author,
+            channel: channelName,
+          })
+        : t("composer.placeholder.message", { channel: channelName })));
 
   const richText = useRichTextEditor({
     placeholder: computedPlaceholder,
@@ -243,8 +245,7 @@ function MessageComposerImpl({
     customEmoji,
     onSubmit: () => submitMessageRef.current(),
     onEditLastOwnMessage: () => {
-      // Never re-enter edit from an empty edit (e.g. image-only edit whose
-      // text body is empty) — `editTarget` means we're already editing.
+      // Never re-enter an empty edit; `editTarget` means we're already editing.
       if (editTargetRef.current) return false;
       const handler = onEditLastOwnMessageRef.current;
       return handler ? handler() : false;
@@ -326,17 +327,14 @@ function MessageComposerImpl({
   // biome-ignore lint/correctness/useExhaustiveDependencies: editTarget?.id is the trigger
   React.useEffect(() => {
     if (editTarget) {
-      // Snapshot the current draft (text + attachments) so the user's
-      // in-flight work survives the edit-mode hijack and is restored on
-      // edit-cancel/exit.
+      // Preserve the current draft while edit mode owns the composer, then
+      // restore it when editing ends.
       preEditSnapshotRef.current = {
         content: syncComposerContentFromEditor(),
         pendingImeta: [...media.pendingImetaRef.current],
         spoileredAttachmentUrls: new Set(spoileredAttachmentUrls),
       };
-      // Strip the trailing `![image|video](url)` lines that correspond to
-      // imeta attachments — the user manages those via the attachments row,
-      // not via raw markdown in the editor.
+      // Strip imeta attachment markdown; the attachments row manages it.
       const editableImeta = restoreImetaMediaDisplayLabels(
         editTarget.body,
         editTarget.imetaMedia ?? [],
@@ -945,13 +943,15 @@ function MessageComposerImpl({
             />
             {media.uploadState.status === "error" ? (
               <div className="mb-2 rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                Upload failed: {media.uploadState.message}
+                {t("composer.uploadFailed", {
+                  message: media.uploadState.message,
+                })}
                 <button
                   className="ml-2 underline"
                   onClick={() => media.setUploadState({ status: "idle" })}
                   type="button"
                 >
-                  Dismiss
+                  {t("composer.dismiss")}
                 </button>
               </div>
             ) : null}
