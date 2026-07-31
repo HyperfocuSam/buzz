@@ -1,0 +1,175 @@
+{
+  "settings": {
+    "nav": {
+      "backToApp": "",
+      "groups": { "personal": "", "communities": "", "app": "" },
+      "sectionsLabel": "",
+      "sections": {
+        "appearance": "",
+        "profile": "",
+        "notifications": "",
+        "experimental": "",
+        "agents": "",
+        "channelTemplates": "",
+        "compute": "",
+        "shortcuts": "",
+        "hostedCommunities": "",
+        "communityMembers": "",
+        "moderation": "",
+        "customEmoji": "",
+        "localArchive": "",
+        "mobile": "",
+        "updates": ""
+      }
+    },
+    "access": { "checking": "", "error": "", "retry": "", "unavailable": "" },
+    "appearance": {
+      "title": "",
+      "description": "",
+      "system": "",
+      "light": "",
+      "dark": "",
+      "accentColor": "",
+      "threadLayout": "",
+      "threadFocus": "",
+      "threadFocusDescription": "",
+      "threadSplit": "",
+      "threadSplitDescription": ""
+    },
+    "language": { "label": "", "description": "", "english": "" }
+  },
+  "sidebar": {
+    "primary": {
+      "inbox": "",
+      "pulse": "",
+      "projects": "",
+      "agents": "",
+      "workflows": ""
+    },
+    "sections": {
+      "starred": "",
+      "channels": "",
+      "forums": "",
+      "directMessages": "",
+      "browseChannels": "",
+      "newForum": "",
+      "newMessage": ""
+    },
+    "community": {
+      "notConnected": "",
+      "connecting": "",
+      "connected": "",
+      "reconnecting": "",
+      "stalled": "",
+      "disconnected": "",
+      "noCommunity": "",
+      "community": "",
+      "actions": "",
+      "copyUrl": "",
+      "invite": "",
+      "settings": "",
+      "add": "",
+      "switch": "",
+      "edit": ""
+    },
+    "channel": {
+      "closeDirectMessage": "",
+      "newComments_one": "",
+      "newComments_other": "",
+      "unread": "",
+      "copy": "",
+      "copyName": "",
+      "copyId": "",
+      "nameCopied": "",
+      "idCopied": "",
+      "markAsRead": "",
+      "markUnread": "",
+      "mute": "",
+      "unmute": "",
+      "star": "",
+      "unstar": "",
+      "leave": "",
+      "archive": "",
+      "delete": ""
+    }
+  },
+  "composer": {
+    "placeholder": { "edit": "", "reply": "", "message": "" },
+    "uploadFailed": "",
+    "dismiss": "",
+    "toolbar": {
+      "formatting": "",
+      "toggleFormatting": "",
+      "closeFormatting": "",
+      "mention": "",
+      "attachImage": "",
+      "sending": "",
+      "sendMessage": ""
+    },
+    "format": {
+      "bold": "",
+      "italic": "",
+      "strikethrough": "",
+      "code": "",
+      "codeBlock": "",
+      "link": "",
+      "bulletList": "",
+      "orderedList": "",
+      "quote": "",
+      "spoiler": "",
+      "enterUrl": "",
+      "linkText": ""
+    },
+    "banner": {
+      "editing": "",
+      "cancelEdit": "",
+      "replying": "",
+      "cancelReply": ""
+    },
+    "actions": {
+      "more": "",
+      "edit": "",
+      "markRead": "",
+      "markUnread": "",
+      "followThread": "",
+      "unfollowThread": "",
+      "copyMessage": "",
+      "messageCopied": "",
+      "remindLater": "",
+      "copyLink": "",
+      "linkCopied": "",
+      "report": "",
+      "delete": "",
+      "openReactions": "",
+      "react": "",
+      "reply": ""
+    },
+    "delete": { "title": "", "description": "", "cancel": "", "confirm": "" },
+    "mention": {
+      "agent": "",
+      "teamAgents_one": "",
+      "teamAgents_other": "",
+      "managedBy": "",
+      "notInChannel": "",
+      "managedByNotInChannel": ""
+    }
+  },
+  "agents": {
+    "title": "",
+    "description": "",
+    "defaults": "",
+    "setDefaults": "",
+    "stopRunning": "",
+    "actions": "",
+    "dropToImport": "",
+    "unknown": "",
+    "custom": "",
+    "configurationMissing": "",
+    "restartRequired": "",
+    "newAgent": "",
+    "createAgent": "",
+    "discoverAgents": "",
+    "import": "",
+    "profile": ""
+  }
+}
