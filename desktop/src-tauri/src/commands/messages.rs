@@ -544,7 +544,14 @@ pub async fn send_channel_message(
         .map_err(|_| format!("invalid channel UUID: {channel_id}"))?;
     let mut mentions = mention_pubkeys.unwrap_or_default();
     let members = if content.contains('@') {
-        load_channel_members(&channel_id, &state).await.ok()
+        match load_channel_members(&channel_id, &state).await {
+            Ok(members) => Some(members),
+            Err(err) => {
+                // SAM-DEBUG: temporary diagnostics for typed-mention resolution; not for upstream
+                eprintln!("SAM-DEBUG mention-resolve: member load FAILED for {channel_id}: {err}");
+                None
+            }
+        }
     } else {
         None
     };
@@ -559,6 +566,13 @@ pub async fn send_channel_message(
             })
             .collect();
         let resolved = buzz_core_pkg::mentions::resolve_mention_pubkeys(&content, &named_members);
+        // SAM-DEBUG: temporary diagnostics for typed-mention resolution; not for upstream
+        eprintln!(
+            "SAM-DEBUG mention-resolve: channel={channel_id} named_members={:?} resolved={:?} explicit={:?}",
+            named_members.iter().map(|(n, p)| format!("{n}:{}", &p[..8])).collect::<Vec<_>>(),
+            resolved.iter().map(|p| &p[..8]).collect::<Vec<_>>(),
+            mentions.iter().map(|p| &p[..8]).collect::<Vec<_>>()
+        );
         merge_resolved_mentions(&mut mentions, resolved);
     }
     let mention_refs: Vec<&str> = mentions.iter().map(|s| s.as_str()).collect();
